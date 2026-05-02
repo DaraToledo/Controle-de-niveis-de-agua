@@ -1,0 +1,25 @@
+# Importa os recursos de cor e estilo da biblioteca colorama
+from colorama import Fore, Style
+
+# Lista com as mensagens de cada nível do reservatório
+mensagens = [
+    "Nível 1 - Muito baixo (crítico)",
+    "Nível 2 - Baixo",
+    "Nível 3 - Médio",
+    "Nível 4 - Alto",
+    "Nível 5 - Muito alto (alerta)"
+]
+
+# Lista com as cores correspondentes a cada nível
+cores = [Fore.RED, Fore.YELLOW, Fore.GREEN, Fore.CYAN, Fore.BLUE]
+
+# Função que recebe uma mensagem e uma cor, e exibe no terminal com a cor definida
+def exibir_nivel(mensagem, cor):
+    print(cor + mensagem)
+
+# Percorre os 5 níveis usando o índice i para acessar mensagem e cor da mesma posição
+for i in range(5):
+    exibir_nivel(mensagens[i], cores[i])
+
+# Restaura o estilo padrão do terminal após exibir todas as mensagens
+print(Style.RESET_ALL)
